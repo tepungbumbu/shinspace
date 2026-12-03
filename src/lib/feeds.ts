@@ -65,7 +65,7 @@ const overlays = (a: Art, o: Opt, i: number): Node[] => {
   const out: Node[] = []
   const type = o.icon?.(i)
   if (type) out.push(HTML(TYPE[type], 'absolute right-1 top-1 z-10'))
-  if (o.label) out.push(TX(o.label, `absolute left-0 top-0 z-10 inline-flex items-center bg-black/50 text-white ${o.ad ? 'px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider' : 'p-1 text-base'}`))
+  if (o.label) out.push(TX(o.label, o.ad ? 'pointer-events-none absolute left-1.5 top-1.5 z-10 rounded bg-white/90 px-[5px] py-0.5 text-[11px] font-bold uppercase leading-[1.4] tracking-[.04em] text-[#444] backdrop-blur-sm' : 'absolute left-0 top-0 z-10 inline-flex items-center bg-black/50 p-1 text-base text-white'))
   if (o.logo) out.push(HTML(LOGO, 'absolute right-2 top-2 z-10'))
   if (o.user === 'thumb') {
     out.push(N('spacer', { cls: 'pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-16 bg-linear-to-t from-black/50 to-transparent' }, { h: '' }))
@@ -242,9 +242,9 @@ const card = (c: FeedCfg, i: number, layout: 'grid' | 'slider', a = art(i), o = 
 }
 
 // Native ad (Kompostudio: nativeAd + adPosition + adLabel). The ad is slotted in at `adPos` and the last item makes room, so the count stays.
-const AD: Art = { ...ARTS[6], sub: 'Promoted', title: 'Promo akhir tahun: diskon hingga 50% untuk semua peralatan dapur' }
+const AD: Art = { ...ARTS[6], sub: 'Promoted', title: 'Judul Native Ad Contoh yang Cukup Panjang untuk Dua Baris' }
 const withAd = (c: FeedCfg, items: Node[], make: (a: Art, o: Opt, pos: number) => Node): Node[] => {
-  if (!c.ad || c.layout === 'hero' || items.length < 2) return items
+  if (!c.ad || items.length < 2) return items
   const pos = Math.min(Math.max(Math.round(c.adPos ?? 1), 0), items.length - 1)
   const label = (c.adLabel ?? 'Advertorial').trim()
   return [...items.slice(0, pos), make(AD, { ad: true, date: false, label: label || undefined, radius: c.radius }, pos), ...items.slice(pos, -1)]
@@ -286,7 +286,7 @@ export function buildFeed(c: FeedCfg): Node {
       root = frame({ ...head, arrows: true }, [track([...withAd(c, ids.map((i) => shopCard(i)), (a, o, pos) => colCard(a, o, pos)).map((k) => slide(k)), moreSlide()])], { slider: true })
       break
     default: // hero: one big 16:9 overlay story beside a compact list
-      root = frame(head, [G('grid-cols-1 lg:grid-cols-[2fr_1fr]', [overlayCard(ARTS[0], { summary: true }, 0, 'aspect-video', true), stack(ARTS.slice(1, 5).map((a, i) => compactCard(a, { date: false }, i)), 'gap-4')], { gap: 'lg' })])
+      root = frame(head, [G('grid-cols-1 lg:grid-cols-[2fr_1fr]', [overlayCard(ARTS[0], { summary: true }, 0, 'aspect-video', true), stack(withAd(c, ARTS.slice(1, 5).map((a, i) => compactCard(a, { date: false }, i)), compactCard), 'gap-4')], { gap: 'lg' })])
   }
   root.p.feed = JSON.stringify(c) // the Inspector reads this to show the feed's settings and to rebuild it
   return root
@@ -299,7 +299,7 @@ export const parseFeed = (n: Node): FeedCfg | null => {
     return c && typeof c === 'object' && typeof c.layout === 'string' ? (c as FeedCfg) : null
   } catch { return null }
 }
-export const feedCaps = (c: FeedCfg) => ({ overlay: c.layout === 'grid' || c.layout === 'slider', cards: c.layout !== 'shop' && c.layout !== 'shop-slider' && c.layout !== 'stories' && c.layout !== 'hero', items: c.layout !== 'hero', ad: c.layout !== 'hero' })
+export const feedCaps = (c: FeedCfg) => ({ overlay: c.layout === 'grid' || c.layout === 'slider', cards: c.layout !== 'shop' && c.layout !== 'shop-slider' && c.layout !== 'stories' && c.layout !== 'hero', items: c.layout !== 'hero', ad: true })
 
 const titleOf = (n: Node): string | undefined => {
   if (n.type === 'heading' && n.p.level === '2') return n.p.text
