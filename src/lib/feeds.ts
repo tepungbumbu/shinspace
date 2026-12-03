@@ -108,7 +108,7 @@ const listCard = (a: Art, o: Opt, i: number): Node =>
 const compactCard = (a: Art, o: Opt, i: number): Node =>
   COL([fig(a, o, i, 'aspect-4/3', 'w-[120px]'), body(text(a, o, 'text-sm', { 'base|font-weight': 'font-bold' }))], { cls: 'group fd-item flex items-center gap-3' })
 
-const GRAD = 'absolute inset-0 z-10 flex flex-col justify-end gap-1 bg-linear-to-t from-[#191c19] to-transparent px-3 pb-3'
+const GRAD = 'absolute inset-0 z-10 flex flex-col justify-end gap-1 bg-linear-to-t from-black/85 via-black/45 to-black/20 px-3 pb-3'
 const overlayCard = (a: Art, o: Opt, i: number, ratio = 'aspect-4/5', big = false): Node => {
   const t: Node[] = []
   if (o.kicker) t.push(TX(o.kicker, 'inline-block w-max max-w-full rounded-sm bg-[#ff3c00] px-1.5 py-0.5 text-[11px] font-medium text-white'))
@@ -128,7 +128,7 @@ const storyCard = (a: Art, i: number, o: { kicker?: string; title: boolean; labe
   if (o.kicker) t.push(TX(o.kicker, 'inline-block w-max rounded-sm bg-[#ff3c00] px-1.5 py-0.5 text-[11px] font-medium text-white'))
   if (o.title) t.push(HD(a.title, 'text-xs font-bold text-white line-clamp-3', '3', { 'base|font-weight': 'font-bold' }))
   t.push(TX(a.date, 'text-[11px] text-white'))
-  return COL([fig(a, { label: o.label, ad: !!o.label }, i, 'aspect-9/16', 'w-[140px] md:w-[180px]', [COL(t, { cls: 'absolute inset-0 z-10 flex flex-col justify-end gap-1 bg-linear-to-t from-black from-0% via-black/0 via-55% px-3 pb-3 pt-[40%]' })])], { cls: 'group' })
+  return COL([fig(a, { label: o.label, ad: !!o.label }, i, 'aspect-9/16', 'w-[140px] md:w-[180px]', [COL(t, { cls: 'absolute inset-0 z-10 flex flex-col justify-end gap-1 bg-linear-to-t from-black/90 via-black/40 to-black/15 px-3 pb-3 pt-[40%]' })])], { cls: 'group' })
 }
 
 // Copy-link button (ShopCard): click copies the link, the icon becomes a check and a "Link disalin" tooltip shows for 2 seconds.

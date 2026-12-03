@@ -1,5 +1,5 @@
 import { N, type Node } from './tree'
-import { HIDE, sc } from './styles'
+import { HIDE, isHex, sc } from './styles'
 import { OVERRIDES, sameProp, twClasses } from './tailwind'
 import { ICONS, ICON_CHOICES } from './icons'
 
@@ -270,10 +270,14 @@ const patch = (html: string, n: Node, edit: boolean) => {
   const cls = [
     ...(p.hide ?? '').split(',').filter((k) => HIDE[k]).map((k) => (edit ? 'opacity-40' : HIDE[k])),
     ...twClasses(n.t),
-    ...(p.cls ?? '').replace(/["'<>`]/g, '').split(/\s+/),
+    ...(p.cls ?? '').replace('from-[#191c19] to-transparent', 'from-black/85 via-black/45 to-black/20').replace(/["'<>`]/g, '').split(/\s+/),
   ].filter(Boolean)
   const img = (p.bgimg ?? '').trim()
-  const bg = /^(https?:\/\/|\/|data:image\/)/i.test(img) ? `background-image:url('${img.replace(/[\s'"()\\]/g, (c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'))}')` : ''
+  // A picture set inline would hide the overlay the node already has, so stack it underneath:
+  // a gradient class (bg-linear-to-t …) is itself a background-image, and a see-through custom colour (#rrggbbaa) is a background-color.
+  const grad = cls.some((c) => /(^|:)bg-(linear|gradient|radial|conic)-/.test(c)) ? 'linear-gradient(var(--tw-gradient-stops)),' : ''
+  const tint = isHex(n.s.bg) && n.s.bg.length === 9 && !/ff$/i.test(n.s.bg) ? `linear-gradient(${n.s.bg},${n.s.bg}),` : ''
+  const bg = /^(https?:\/\/|\/|data:image\/)/i.test(img) ? `background-image:${grad}${tint}url('${img.replace(/[\s'"()\\]/g, (c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'))}')` : ''
   if (bg) cls.push('bg-cover', 'bg-center')
   const style = [bg, p.css?.trim()].filter(Boolean).join(';')
   const id = /^[A-Za-z][\w-]*$/.test(p.anchor ?? '') ? p.anchor : ''

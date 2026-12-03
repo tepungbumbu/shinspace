@@ -18,7 +18,7 @@ const EDIT_CSS = `
 [data-t=row],[data-t=col],[data-t=container],[data-t=box],[data-t=card]{outline:1px dashed rgb(129 140 248/.4);outline-offset:-1px}
 [data-empty]{min-height:3.5rem;position:relative}
 [data-empty]::after{content:"Drop blocks here";display:flex;align-items:center;justify-content:center;min-height:3.5rem;color:#818cf8;font:500 12px system-ui}
-[data-t=spacer]{background:repeating-linear-gradient(45deg,#eef2ff,#eef2ff 6px,transparent 6px,transparent 12px)}
+[data-t=spacer]:not(.absolute){background:repeating-linear-gradient(45deg,#eef2ff,#eef2ff 6px,transparent 6px,transparent 12px)}
 iframe{pointer-events:none}
 [contenteditable]{outline:2px solid #6366f1!important;outline-offset:2px;cursor:text}`
 
