@@ -238,7 +238,7 @@ function Inner({ id: idIn, initial, meta: metaIn, categories, converting: conver
     <div className="flex h-screen flex-col bg-[#1e1f26] text-slate-200">
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-black/40 bg-[#14151a] px-3 py-2 md:px-4">
         <button onClick={() => setSide(!side)} aria-pressed={side} title={side ? 'Hide the side panel' : 'Show the side panel'} aria-label="Toggle the side panel" className={'rounded-md p-2 md:p-1.5 ' + (side ? 'bg-white/10 text-white' : 'text-slate-400 hover:bg-white/10')}><Ic n="c12" className="size-4" /></button>
-        <span className="hidden text-sm font-bold tracking-[0.2em] sm:inline">SHINSPACE</span>
+        <span className="hidden text-sm font-bold tracking-[0.2em] sm:inline">WEBNEST</span>
         <Link href="/admin/components" className="rounded-md px-2 py-2 text-xs text-slate-300 hover:bg-white/10 md:py-1">← Components</Link>
         <span className="min-w-0 max-w-[40vw] truncate text-sm sm:max-w-none">{meta.name.trim() || 'New component'}</span>
         <span className="rounded bg-[#f26522]/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-orange-200">{idIn ? 'Code' : 'New'}</span>

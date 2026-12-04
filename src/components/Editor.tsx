@@ -202,7 +202,7 @@ function EditorInner({ page, site: pagesOfSite, isAdmin, component }: { page: Pa
     <div className="flex h-screen flex-col bg-slate-100 text-slate-800">
       {preview && <PreviewBar size={pv} onSize={setPv} onExit={() => setPreview(false)} />}
       <header className={'flex-wrap items-center gap-x-3 gap-y-2 bg-slate-900 px-3 py-2 text-white md:flex-nowrap md:gap-x-4 md:px-4 ' + (preview ? 'hidden' : 'flex')}>
-        <span className="hidden text-sm font-bold tracking-[0.2em] sm:inline">SHINSPACE</span>
+        <span className="hidden text-sm font-bold tracking-[0.2em] sm:inline">WEBNEST</span>
         <span className="hidden h-5 w-px bg-white/15 sm:block" aria-hidden />
         <Link href={component ? '/admin/components' : '/dashboard'} className="rounded-md px-2 py-1.5 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white">{component ? '← Components' : '← Dashboard'}</Link>
         <span className="hidden h-5 w-px bg-white/15 md:block" aria-hidden />

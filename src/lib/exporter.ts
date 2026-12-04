@@ -170,7 +170,7 @@ export const readme = (name: string, root: string, site: Site) => {
   const paths = [...site.files.map((f) => f.path), 'README.md']
   return `# ${name}
 
-Static site exported from ShinSpace on ${new Date().toISOString().slice(0, 10)}.
+Static site exported from Webnest on ${new Date().toISOString().slice(0, 10)}.
 
 ## Open it
 

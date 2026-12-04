@@ -5,7 +5,7 @@ import { getSessionUser, otherSessions } from '@/lib/auth'
 import { listActivity } from '@/lib/activity'
 import { getProfile } from '@/lib/profile-db'
 
-export const metadata: Metadata = { title: 'Profile — ShinSpace' }
+export const metadata: Metadata = { title: 'Profile — Webnest' }
 
 export default async function ProfilePage() {
   const user = await getSessionUser()

@@ -21,7 +21,7 @@ export default function AdminShell({ user, sessions, suspended, children }: { us
   return (
     <div className="flex min-h-screen bg-[#f8f8f8] text-[#232323]">
       <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
-        <div className="px-5 py-5 text-xl font-semibold tracking-[0.18em]">SHINSPACE</div>
+        <div className="px-5 py-5 text-xl font-semibold tracking-[0.18em]">WEBNEST</div>
         <nav className="flex-1 space-y-6 overflow-y-auto px-3 pb-4">
           <div>
             <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Main menu</div>

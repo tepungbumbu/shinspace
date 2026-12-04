@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ShinSpace — drag and drop page builder",
+  title: "Webnest — drag and drop page builder",
   description: "Drag and drop page builder that exports clean, responsive Tailwind HTML.",
 };
 

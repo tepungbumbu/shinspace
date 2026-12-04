@@ -4,7 +4,7 @@ import AdminShell from '@/components/admin/AdminShell'
 import { getSessionUser } from '@/lib/auth'
 import { db } from '@/lib/db'
 
-export const metadata: Metadata = { title: 'Admin — ShinSpace' }
+export const metadata: Metadata = { title: 'Admin — Webnest' }
 
 // Every page under /admin is checked here, on the server, before anything renders.
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

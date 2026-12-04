@@ -27,7 +27,7 @@ const socialPosts = (): Node => {
 
 const photoGrid = (): Node => {
   const fills = ['#c7d2fe', '#fbcfe8', '#bbf7d0', '#fde68a', '#ddd6fe', '#a5f3fc', '#fecaca', '#d9f99d', '#e9d5ff']
-  return FW([CON([head('@shinspace', 'Follow along on social.', [B('Follow', 'dark')]), SP(), G('grid-cols-3 md:grid-cols-4 lg:grid-cols-6', fills.concat(fills.slice(0, 3)).map((f, i) => COL([IMG(`Photo ${i + 1}`, f, 'aspect-square', { rounded: 'md' })])), { gap: 'sm' })], { py: 'lg' })])
+  return FW([CON([head('@webnest', 'Follow along on social.', [B('Follow', 'dark')]), SP(), G('grid-cols-3 md:grid-cols-4 lg:grid-cols-6', fills.concat(fills.slice(0, 3)).map((f, i) => COL([IMG(`Photo ${i + 1}`, f, 'aspect-square', { rounded: 'md' })])), { gap: 'sm' })], { py: 'lg' })])
 }
 
 const stories = (): Node => {

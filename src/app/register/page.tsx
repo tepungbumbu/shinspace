@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import RegisterCard from '@/components/RegisterCard'
 import { getSessionUser } from '@/lib/auth'
 
-export const metadata: Metadata = { title: 'Create an account — ShinSpace' }
+export const metadata: Metadata = { title: 'Create an account — Webnest' }
 
 export default async function RegisterPage() {
   if (await getSessionUser()) redirect('/dashboard')

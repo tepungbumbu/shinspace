@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 ShinSpace
+# 🚀 Webnest
 
 ### Drag-and-drop page builder · Next.js 16 + Tailwind CSS 4 · Accounts, admin & export
 
@@ -143,7 +143,7 @@ Everything lives in one SQLite file: `data/app.db` (created automatically, ignor
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ SHINSPACE  ← Dashboard  [ Home ▾ | + ⧉ ≡ 🗑 ]  ● Saved  [Export]│  ← header + page switcher
+│ WEBNEST  ← Dashboard  [ Home ▾ | + ⧉ ≡ 🗑 ]  ● Saved  [Export]│  ← header + page switcher
 ├──────────────────────────────────────────────────────────────┤
 │ ▯  ↶ ↷    [🖥 📱 📲]            👁 Preview  </> HTML  ⟲ Reset  ▯ │  ← toolbar
 ├────────────┬───────────────────────────────────┬─────────────┤
@@ -647,8 +647,8 @@ Home *is* the site. Delete the whole site from the dashboard instead.
 
 <div align="center">
 
-**Made with ☕ and Tailwind.** If ShinSpace helps you, ⭐ the repo!
+**Made with ☕ and Tailwind.** If Webnest helps you, ⭐ the repo!
 
-[⬆ Back to top](#-shinspace)
+[⬆ Back to top](#-webnest)
 
 </div>

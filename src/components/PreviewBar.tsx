@@ -95,7 +95,7 @@ export function DeviceControls({ size, onSize, fit = false, compact = false }: {
 export default function PreviewBar({ size, onSize, onExit }: { size: Size; onSize: (s: Size) => void; onExit: () => void }) {
   return (
     <div className="relative z-20 flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 bg-slate-900 px-3 py-1.5 text-white md:gap-x-4 md:px-4">
-      <span className="hidden text-sm font-bold tracking-[0.2em] sm:inline">SHINSPACE</span>
+      <span className="hidden text-sm font-bold tracking-[0.2em] sm:inline">WEBNEST</span>
       <span className="hidden rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-slate-300 sm:inline">Preview</span>
       <div className="mr-auto sm:mx-auto">
         <DeviceControls size={size} onSize={(s) => s && onSize(s)} />

@@ -83,7 +83,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
       <aside className="relative hidden min-h-[560px] overflow-hidden rounded-xl md:block">
         <Dunes />
         <div className="relative flex items-center justify-between p-6 text-white">
-          <span className="text-2xl font-semibold tracking-[0.18em]">SHINSPACE</span>
+          <span className="text-2xl font-semibold tracking-[0.18em]">WEBNEST</span>
           <Link href="/" className="rounded-full bg-white/15 px-4 py-1.5 text-sm backdrop-blur transition hover:bg-white/25">Back to website →</Link>
         </div>
         <div className="absolute inset-x-0 bottom-10 text-center text-white">

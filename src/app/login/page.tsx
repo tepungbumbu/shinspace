@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import LoginCard from '@/components/LoginCard'
 import { getSessionUser } from '@/lib/auth'
 
-export const metadata: Metadata = { title: 'Log in — ShinSpace' }
+export const metadata: Metadata = { title: 'Log in — Webnest' }
 
 export default async function LoginPage() {
   if (await getSessionUser()) redirect('/dashboard')

@@ -71,7 +71,7 @@ function DashboardInner({ user, initial, isAdmin }: { user: User; initial: Item[
   return (
     <div className="flex min-h-screen bg-[#f5f4fa] text-slate-900">
       <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white p-5 md:flex">
-        <span className="text-xl font-semibold tracking-[0.18em]">SHINSPACE</span>
+        <span className="text-xl font-semibold tracking-[0.18em]">WEBNEST</span>
         <nav className="mt-10 space-y-1 text-sm">
           <span className="flex items-center gap-3 rounded-lg bg-violet-50 px-3 py-2.5 font-medium text-violet-700"><Ic n="container" /> Pages</span>
           {isAdmin && <Link href="/admin" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 transition hover:bg-slate-50"><Ic n="shield" /> Admin dashboard</Link>}
@@ -90,7 +90,7 @@ function DashboardInner({ user, initial, isAdmin }: { user: User; initial: Item[
 
       <main className="min-w-0 flex-1 p-5 sm:p-8 lg:p-10">
         <div className="mb-6 flex items-center justify-between md:hidden">
-          <span className="text-lg font-semibold tracking-[0.18em]">SHINSPACE</span>
+          <span className="text-lg font-semibold tracking-[0.18em]">WEBNEST</span>
           <div className="flex items-center gap-2">
             <Link href="/profile" className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700">Profile</Link>
             {isAdmin && <Link href="/admin" className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700">Admin</Link>}

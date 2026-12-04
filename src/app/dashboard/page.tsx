@@ -4,7 +4,7 @@ import Dashboard from '@/components/Dashboard'
 import { getSessionUser } from '@/lib/auth'
 import { listPages } from '@/lib/pages-db'
 
-export const metadata: Metadata = { title: 'Dashboard — ShinSpace' }
+export const metadata: Metadata = { title: 'Dashboard — Webnest' }
 
 export default async function DashboardPage() {
   const user = await getSessionUser()

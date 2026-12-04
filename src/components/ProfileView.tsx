@@ -85,7 +85,7 @@ export default function ProfileView({ profile, others, activity }: { profile: Pr
   return (
     <div className="min-h-screen bg-[#f5f4fa] text-slate-900">
       <header className="flex items-center gap-4 border-b border-slate-200 bg-white px-5 py-3 sm:px-8">
-        <span className="text-lg font-semibold tracking-[0.18em]">SHINSPACE</span>
+        <span className="text-lg font-semibold tracking-[0.18em]">WEBNEST</span>
         <Link href={admin ? '/admin' : '/dashboard'} className="rounded-md px-2 py-1 text-sm text-slate-600 hover:bg-slate-100">← {admin ? 'Admin dashboard' : 'Dashboard'}</Link>
         {admin && <Link href="/dashboard" className="rounded-md px-2 py-1 text-sm text-slate-600 hover:bg-slate-100">My pages</Link>}
       </header>
