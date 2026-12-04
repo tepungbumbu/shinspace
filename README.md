@@ -125,6 +125,18 @@ npm start          # http://localhost:3000
 
 > 🔒 Serve it over **HTTPS** in production. The session cookie is marked `secure` when `NODE_ENV=production`.
 
+### 🐳 Run with Docker
+
+```bash
+docker compose up -d --build     # http://localhost:3000 (or http://<your-LAN-IP>:3000)
+docker compose logs -f           # watch the logs
+docker compose down              # stop (the database volume is kept)
+```
+
+- 💾 The database lives in the `webnest-data` volume (`/data` in the container), so it survives rebuilds. Back it up with `docker run --rm -v webnest-data:/data -v "$PWD":/backup alpine tar czf /backup/webnest-data.tgz -C /data .`
+- 🍪 `COOKIE_SECURE=false` is set in `docker-compose.yml` because a plain `http://` local-network address drops `secure` cookies and sign-in would not stick. Change it to `"true"` once the site is served over HTTPS.
+- 🧱 Without Compose: `docker build -t webnest .` then `docker run -d -p 3000:3000 -e COOKIE_SECURE=false -v webnest-data:/data webnest`.
+
 ### 🗂️ Where is my data?
 
 Everything lives in one SQLite file: `data/app.db` (created automatically, ignored by git). Back it up by copying the `data/` folder. See [🔧 Configuration](#-configuration) to move it.
@@ -505,6 +517,7 @@ All write routes accept **same-origin JSON only**.
 | `SHINSPACE_DATA` | `./data` | Folder that holds `app.db`. Use it to keep the database outside the project. |
 | `PORT` | `3000` | Standard Next.js port (`npm run dev -- -p 3100` also works). |
 | `NODE_ENV` | set by Next | `production` turns on `secure` cookies. |
+| `COOKIE_SECURE` | `true` in production | Set `false` to serve over plain `http://` (local network); browsers drop `secure` cookies there. |
 
 ```bash
 SHINSPACE_DATA=/var/lib/shinspace npm start
@@ -640,7 +653,6 @@ Home *is* the site. Delete the whole site from the dashboard instead.
 
 ## 🙌 Credits & license
 
-- 🧭 The builder idea follows [PageFlow](https://pageflow.pandao.eu/), rebuilt with Next.js and Tailwind (no Bootstrap).
 - 📰 Feed layouts are rebuilt from the Kompostudio `Feeds.astro` component.
 - ✍️ Code editing uses [CodeMirror 6](https://codemirror.net/).
 - 📄 Released under the **MIT License**. See [LICENSE](LICENSE).

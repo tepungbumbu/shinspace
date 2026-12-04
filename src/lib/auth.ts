@@ -37,7 +37,7 @@ export async function createSession(userId: number, remember: boolean) {
   ;(await cookies()).set(COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: (process.env.COOKIE_SECURE ?? String(process.env.NODE_ENV === 'production')) === 'true', // COOKIE_SECURE=false for plain http on a local network (browsers drop Secure cookies there)
     path: '/',
     ...(remember ? { maxAge: ttl } : {}), // without "remember me" it is a browser-session cookie
   })

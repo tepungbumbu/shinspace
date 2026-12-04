@@ -1,0 +1,16 @@
+services:
+  webnest:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SHINSPACE_DATA: /data
+      # plain http on a local network: browsers drop "Secure" cookies there, so sign-in would not stick.
+      # Set to "true" once the site is served over https.
+      COOKIE_SECURE: "false"
+    volumes:
+      - webnest-data:/data
+    restart: unless-stopped
+
+volumes:
+  webnest-data:
